@@ -20,6 +20,10 @@
 		</dict>
 		<dict>
 			<key>include</key>
+			<string>#annotations</string>
+		</dict>
+		<dict>
+			<key>include</key>
 			<string>#typedeclarations</string>
 		</dict>
 		<dict>
@@ -67,69 +71,85 @@
 			<array>
 				<dict>
 					<key>match</key>
-					<string>\b(this)\b</string>
+					<string>\b(this)(?![\w'])</string>
 					<key>name</key>
 					<string>constant.other.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(true|false)\b</string>
+					<string>\b(true|false|__loc)(?![\w'])</string>
 					<key>name</key>
 					<string>constant.language.pony</string>
 				</dict>
 				<dict>
-					<key>match</key>
-					<string>\b((0b[0-1_]*)|(0x[0-9a-fA-F_]*)|([0-9][0-9_]*(\.[0-9][0-9_]*)?((e|E)(\+|-)?[0-9_]+)?))\b</string>
-					<key>name</key>
-					<string>constant.numeric.pony</string>
+					<key>include</key>
+					<string>#numbers</string>
 				</dict>
 			</array>
 		</dict>
 		<key>methoddeclarations</key>
 		<dict>
-			<key>captures</key>
+			<key>begin</key>
+			<string>\b(new|be|fun)(?![\w'])</string>
+			<key>beginCaptures</key>
 			<dict>
 				<key>1</key>
 				<dict>
 					<key>name</key>
 					<string>keyword.declaration.pony</string>
 				</dict>
-				<key>2</key>
-				<dict>
-					<key>name</key>
-					<string>keyword.other.capability.pony</string>
-				</dict>
-				<key>3</key>
+			</dict>
+			<key>end</key>
+			<string>([_a-z][\w']*)(?=\s*(?:[(\[]|/[*/]|$))|(?=\S)</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>1</key>
 				<dict>
 					<key>name</key>
 					<string>entity.name.function.pony</string>
 				</dict>
 			</dict>
-			<key>match</key>
-			<string>\b(new|be|fun)\s+(iso|trn|ref|val|box|tag)?\b\s*([_a-z][_a-zA-Z0-9]*)</string>
+			<key>applyEndPatternLast</key>
+			<integer>1</integer>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>#modifiers</string>
+				</dict>
+			</array>
 		</dict>
 		<key>typedeclarations</key>
 		<dict>
-			<key>captures</key>
+			<key>begin</key>
+			<string>\b(type|interface|trait|primitive|struct|class|actor)(?![\w'])</string>
+			<key>beginCaptures</key>
+			<dict>
+				<key>1</key>
 				<dict>
-					<key>1</key>
-					<dict>
-						<key>name</key>
-						<string>keyword.declaration.pony</string>
-					</dict>
-					<key>2</key>
-					<dict>
-						<key>name</key>
-						<string>keyword.other.capability.pony</string>
-					</dict>
-					<key>3</key>
-					<dict>
-						<key>name</key>
-						<string>entity.name.type.pony</string>
-					</dict>
+					<key>name</key>
+					<string>keyword.declaration.pony</string>
 				</dict>
-			<key>match</key>
-			<string>\b(type|interface|trait|primitive|struct|class|actor)\s+(iso|trn|ref|val|box|tag)?@?\s*([_A-Z][_a-zA-Z0-9]*)</string>
+			</dict>
+			<key>end</key>
+			<string>([_A-Z][\w']*)|(?=\S)</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>1</key>
+				<dict>
+					<key>name</key>
+					<string>entity.name.type.pony</string>
+				</dict>
+			</dict>
+			<key>applyEndPatternLast</key>
+			<integer>1</integer>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>#modifiers</string>
+				</dict>
+			</array>
 		</dict>
 		<key>identifiers</key>
 		<dict>
@@ -145,7 +165,7 @@
 						</dict>
 					</dict>
 					<key>match</key>
-					<string>\b([_a-z][_a-zA-Z0-9]*)\b(\(|\[)</string>
+					<string>\b([_a-z][\w']*)(?=[(\[])</string>
 				</dict>
 				<dict>
 					<key>captures</key>
@@ -157,7 +177,7 @@
 						</dict>
 					</dict>
 					<key>match</key>
-					<string>\.\s*([_a-z][_a-zA-Z0-9]*)\b[^\(\[]</string>
+					<string>\.\s*([_a-z][\w']*)(?![\w'(\[])</string>
 				</dict>
 				<dict>
 					<key>captures</key>
@@ -169,19 +189,17 @@
 						</dict>
 					</dict>
 					<key>match</key>
-					<string>@\s*([_a-zA-z][_a-zA-Z0-9]*)\s*(\(|\[)</string>
+					<string>@\s*([_a-zA-Z][\w']*)(?=\s*[(\[])</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(_*[A-Z][_a-zA-Z0-9]*)\b</string>
+					<string>\b(_*[A-Z][\w']*)</string>
 					<key>name</key>
 					<string>entity.name.class.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(_*[a-z][_a-zA-Z0-9']*)</string>
-					<key>name</key>
-					<string></string>
+					<string>\b[_a-z][\w']*</string>
 				</dict>
 			</array>
 		</dict>
@@ -191,93 +209,75 @@
 			<array>
 				<dict>
 					<key>match</key>
-					<string>\b(compile_intrinsic|compile_error)\b</string>
+					<string>\b(compile_intrinsic|compile_error)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.other.intrinsic.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(use)\b</string>
+					<string>\b(use)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.other.import.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(var|let|embed|delegate)\b</string>
+					<string>\b(var|let|embed)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.other.declaration.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(None|Bool|ISize|ILong|I8|I16|I32|I64|I128|USize|ULong|U8|U16|U32|U64|U128|F32|F64|String)\b</string>
+					<string>\b(None|Bool|ISize|ILong|I8|I16|I32|I64|I128|USize|ULong|U8|U16|U32|U64|U128|F32|F64|String)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.other.builtin-type.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(init|final|create|apply|update)\b</string>
+					<string>\b(create|apply|update)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.other.sugar.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(iso|trn|ref|val|box|tag)\b</string>
+					<string>\b(iso|trn|ref|val|box|tag)(?![\w'])</string>
 					<key>name</key>
 					<string>entity.other.attribute-name.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(break|continue|return|error)\b</string>
+					<string>\b(break|continue|return|error)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.control.jump.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(if|ifdef|then|elseif|else|end|match|where|try|with|as|recover|consume|object|lambda|digestof)\b</string>
+					<string>\b(if|ifdef|iftype|then|elseif|else|end|match|where|try|with|as|recover|consume|object|digestof)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.control.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(while|do|repeat|until|for|in)\b</string>
+					<string>\b(while|do|repeat|until|for|in)(?![\w'])</string>
 					<key>name</key>
 					<string>keyword.control.loop.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>(\-|\+|\*|/(?![/*])|%|&lt;&lt;|&gt;&gt;)</string>
+					<string>#(?:read|send|share|alias|any)(?![\w'])</string>
 					<key>name</key>
-					<string></string>
+					<string>keyword.other.capability.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>(==|!=|&lt;=|&gt;=|&lt;|&gt;)</string>
+					<string>\b(is|isnt|not|and|or|xor|addressof)(?![\w'])</string>
 					<key>name</key>
-					<string></string>
+					<string>keyword.operator.pony</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(is|isnt|not|and|or|xor)\b</string>
+					<string>\.\.\.|\.&gt;|-&gt;|=&gt;|&lt;:|@\{|(?:&lt;&lt;|&gt;&gt;|==|!=|&lt;=|&gt;=|%%|[-+*/%&lt;&gt;])~?|[=?!~|&amp;^#]</string>
 					<key>name</key>
-					<string></string>
-				</dict>
-				<dict>
-					<key>match</key>
-					<string>=</string>
-					<key>name</key>
-					<string></string>
-				</dict>
-				<dict>
-					<key>match</key>
-					<string>(\?|=&gt;)</string>
-					<key>name</key>
-					<string></string>
-				</dict>
-				<dict>
-					<key>match</key>
-					<string>(\||\&amp;|\,|\^)</string>
-					<key>name</key>
-					<string></string>
+					<string>keyword.operator.pony</string>
 				</dict>
 			</array>
 		</dict>
@@ -290,48 +290,53 @@
 			<key>name</key>
 			<string>comment.line.double-slash.pony</string>
 		</dict>
+		<key>character</key>
+		<dict>
+			<key>begin</key>
+			<string>'</string>
+			<key>beginCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.character.begin.pony</string>
+				</dict>
+			</dict>
+			<key>end</key>
+			<string>'</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.character.end.pony</string>
+				</dict>
+			</dict>
+			<key>name</key>
+			<string>constant.character.pony</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>match</key>
+					<string>\\(?:[abefnrtv\\'0]|x[0-9A-Fa-f]{2})</string>
+					<key>name</key>
+					<string>constant.character.escape.pony</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>\\.</string>
+					<key>name</key>
+					<string>invalid.illegal.pony</string>
+				</dict>
+			</array>
+		</dict>
 		<key>strings</key>
 		<dict>
 			<key>patterns</key>
 			<array>
 				<dict>
-					<key>begin</key>
-					<string>'</string>
-					<key>beginCaptures</key>
-					<dict>
-						<key>0</key>
-						<dict>
-							<key>name</key>
-							<string>punctuation.definition.character.begin.pony</string>
-						</dict>
-					</dict>
-					<key>end</key>
-					<string>'</string>
-					<key>endCaptures</key>
-					<dict>
-						<key>0</key>
-						<dict>
-							<key>name</key>
-							<string>punctuation.definition.character.end.pony</string>
-						</dict>
-					</dict>
-					<key>name</key>
-					<string>constant.character.pony</string>
-					<key>patterns</key>
-					<array>
-						<dict>
-							<key>match</key>
-							<string>\\(?:[abfnrtv\\"0]|x[0-9A-Fa-f]{2})</string>
-							<key>name</key>
-							<string>constant.character.escape.pony</string>
-						</dict>
-						<dict>
-							<key>match</key>
-							<string>\\.</string>
-							<key>name</key>
-							<string>invalid.illegal.pony</string>
-						</dict>
-					</array>
+					<key>include</key>
+					<string>#character</string>
 				</dict>
 				<dict>
 					<key>begin</key>
@@ -355,7 +360,7 @@
 						</dict>
 					</dict>
 					<key>name</key>
-					<string>variable.parameter.pony</string>
+					<string>string.quoted.triple.pony</string>
 				</dict>
 				<dict>
 					<key>begin</key>
@@ -384,7 +389,7 @@
 					<array>
 						<dict>
 							<key>match</key>
-							<string>\\(?:[abfnrtv\\"0]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{6})</string>
+							<string>\\(?:[abefnrtv\\"0]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{6})</string>
 							<key>name</key>
 							<string>constant.string.escape.pony</string>
 						</dict>
@@ -395,6 +400,116 @@
 							<string>invalid.illegal.pony</string>
 						</dict>
 					</array>
+				</dict>
+			</array>
+		</dict>
+		<key>numbers</key>
+		<dict>
+			<key>match</key>
+			<string>\b(?:0[bB][01_]+|0[xX][0-9a-fA-F_]+|[0-9][0-9_]*(?:\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9_]+)?)\b</string>
+			<key>name</key>
+			<string>constant.numeric.pony</string>
+		</dict>
+		<key>annotations</key>
+		<dict>
+			<key>begin</key>
+			<string>\\</string>
+			<key>end</key>
+			<string>\\|(?=\S)</string>
+			<key>applyEndPatternLast</key>
+			<integer>1</integer>
+			<key>name</key>
+			<string>meta.annotation.pony</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>#block-comments</string>
+				</dict>
+				<dict>
+					<key>include</key>
+					<string>#line-comments</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>[a-zA-Z_][\w']*(?=\s*(?:[(,\\]|/[*/]|$))</string>
+					<key>name</key>
+					<string>entity.name.annotation.pony</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>,</string>
+					<key>name</key>
+					<string>punctuation.separator.pony</string>
+				</dict>
+				<dict>
+					<key>begin</key>
+					<string>\(</string>
+					<key>end</key>
+					<string>\)|(?=\S)</string>
+					<key>applyEndPatternLast</key>
+					<integer>1</integer>
+					<key>patterns</key>
+					<array>
+						<dict>
+							<key>include</key>
+							<string>#block-comments</string>
+						</dict>
+						<dict>
+							<key>include</key>
+							<string>#line-comments</string>
+						</dict>
+						<dict>
+							<key>include</key>
+							<string>#numbers</string>
+						</dict>
+						<dict>
+							<key>include</key>
+							<string>#character</string>
+						</dict>
+						<dict>
+							<key>match</key>
+							<string>[a-zA-Z_][\w']*(?=\s*(?:[,)]|/[*/]|$))</string>
+							<key>name</key>
+							<string>variable.parameter.pony</string>
+						</dict>
+						<dict>
+							<key>match</key>
+							<string>,</string>
+							<key>name</key>
+							<string>punctuation.separator.pony</string>
+						</dict>
+					</array>
+				</dict>
+			</array>
+		</dict>
+		<key>modifiers</key>
+		<dict>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>#block-comments</string>
+				</dict>
+				<dict>
+					<key>include</key>
+					<string>#line-comments</string>
+				</dict>
+				<dict>
+					<key>include</key>
+					<string>#annotations</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>@</string>
+					<key>name</key>
+					<string>keyword.operator.pony</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>\b(iso|trn|ref|val|box|tag)(?![\w'])</string>
+					<key>name</key>
+					<string>keyword.other.capability.pony</string>
 				</dict>
 			</array>
 		</dict>

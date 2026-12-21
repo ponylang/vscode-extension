@@ -17,11 +17,12 @@ SOURCE_FILES := $(shell find $(SRC_DIR) -name *.ts)
 
 all: $(EXTENSION)
 
-$(EXTENSION): $(SOURCE_FILES) $(BUILD_DIR) node_modules $(BUILD_DIR)
+$(EXTENSION): $(SOURCE_FILES) pony.tmLanguage .vscodeignore node_modules/.installed | $(BUILD_DIR)
 	npm run vsce package -- --no-git-tag-version --out="$(BUILD_DIR)/ponylang-vscode-extension-$(VERSION).vsix" "$(VERSION)"
 
-node_modules:
+node_modules/.installed: package.json package-lock.json
 	npm install
+	touch $@
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -29,7 +30,7 @@ $(BUILD_DIR):
 clean:
 	rm -rf dist build
 
-test:
+test: node_modules/.installed
 	npm run compile:tests
 	npm test
 

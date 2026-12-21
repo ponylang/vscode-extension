@@ -3,6 +3,7 @@
 .vscode/
 node_modules/
 src/
+build/test/
 .markdownlintignore
 .gitignore
 Makefile
