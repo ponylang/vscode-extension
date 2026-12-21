@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file. This projec
 
 ### Fixed
 
+- Fix syntax highlighting for Pony declarations and literals ([PR #46](https://github.com/ponylang/vscode-extension/pull/46))
 
 ### Added
 
